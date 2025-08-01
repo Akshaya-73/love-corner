@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💖 Love Corner Login</title>
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1600077085802-3b2fadd3a7e1');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      text-align: center;
+      padding-top: 80px;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #ffecf2;
+      text-shadow: 1px 1px 5px #000;
+    }
+
+    form {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    input {
+      padding: 10px;
+      width: 220px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px 0;
+    }
+
+    input[type="submit"] {
+      background-color: #ff69b4;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #ff1493;
+      transform: scale(1.05);
+    }
+
+    #output {
+      margin-top: 30px;
+      font-size: 22px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #output.visible {
+      opacity: 1;
+    }
+
+    #afterLogin {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 24px;
+      animation: fall 5s infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -10%;
+        opacity: 1;
+      }
+      100% {
+        top: 110%;
+        opacity: 0;
+      }
+    }
+
+    img {
+      max-width: 300px;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 0 0 10px #ffffff;
+    }
+
+    .quote {
+      font-size: 20px;
+      margin-top: 15px;
+      font-style: italic;
+      color: #f4eeff;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h2>💌 Welcome to Love Corner 💑</h2>
+
+  <form id="loginForm" onsubmit="login(event)">
+    <input type="text" id="name" placeholder="Your Sweet Name" required><br>
+    <input type="password" id="partner" placeholder="Partner's Name 💕" required><br>
+    <input type="submit" value="Enter the World of Love">
+  </form>
+
+  <div id="output"></div>
+
+  <div id="afterLogin">
+    <img src="https://i.pinimg.com/736x/50/2f/4b/502f4b1813f9e510ff7b9118c8f6d68d.jpg" alt="Couple Image">
+  <p style="color: blue; font-size: 22px; margin-top: 20px;">
+  "Every love story is beautiful, but ours is my favorite." 💘
+</p>
+</div>
+
+  <audio id="loginSound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+  <script>
+    function login(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const partner = document.getElementById("partner").value;
+      const outputText = `💖 Welcome ${name}! Wishing a beautiful bond with ${partner}! 💖`;
+
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("output").textContent = outputText;
+      document.getElementById("output").classList.add("visible");
+
+      document.getElementById("afterLogin").style.display = "block";
+      document.getElementById("loginSound").play();
+    }
+
+    // Falling hearts animation
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.textContent = "💗";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
+
+
+
+
